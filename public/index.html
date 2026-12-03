@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Bot Panel</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="login" hidden>
+  <form id="loginForm" class="card narrow" autocomplete="on">
+    <h1>Bot Panel</h1>
+    <label>Admin username<input name="username" id="u" autocomplete="username" autocapitalize="none" required></label>
+    <label>Admin password<input name="password" id="p" type="password" autocomplete="current-password" required></label>
+    <label>Authenticator code<input name="code" id="c" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" placeholder="123456" required></label>
+    <button class="primary" type="submit">Log in</button>
+    <p id="loginMsg" class="msg" role="alert"></p>
+  </form>
+</main>
+
+<main id="panel" hidden>
+  <header>
+    <h1>Bot Panel</h1>
+    <span id="worker" class="chip">worker: ?</span>
+    <button id="logout" class="ghost">Log out</button>
+  </header>
+
+  <section class="card">
+    <h2>Server</h2>
+    <p class="hint">Default address for every bot. A bot can use its own address below.</p>
+    <div class="grid">
+      <label>Default host / IP<input id="host" autocapitalize="none" spellcheck="false"></label>
+      <label>Port<input id="port" inputmode="numeric"></label>
+      <label>Version <small>(blank = auto)</small><input id="version" placeholder="1.20.1"></label>
+      <label>Reconnect after (s)<input id="reconnect" inputmode="numeric"></label>
+      <label>Delay between joins (s)<input id="joinDelay" inputmode="numeric"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Commands</h2>
+    <p class="hint">Run in-game after login. "Every" repeats; 0 = once.</p>
+    <div id="cmds"></div>
+    <button id="addCmd" class="ghost">+ Command</button>
+  </section>
+
+  <section class="card">
+    <h2>Bots</h2>
+    <label class="inline">How many to run <small>(0 = all enabled)</small><input id="amount" inputmode="numeric" class="short"></label>
+    <div id="bots"></div>
+    <button id="addBot" class="ghost">+ Bot</button>
+  </section>
+
+  <div class="bar">
+    <button id="save" class="primary">Save</button>
+    <span id="saveMsg" class="msg" role="status"></span>
+  </div>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

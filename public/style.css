@@ -1,0 +1,40 @@
+:root{--bg:#f5f6f8;--card:#fff;--ink:#16181d;--mute:#6a7180;--line:#dfe2e8;--accent:#2f6fed;--accent-ink:#fff;--ok:#1f9d55;--bad:#d64545;--warn:#c78a00}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b22;--ink:#e8eaee;--mute:#98a0b0;--line:#2a2f3a;--accent:#5b8cff;--accent-ink:#0b1020;--ok:#3ec97b;--bad:#ff6b6b;--warn:#e6b422}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:820px;margin:0 auto;padding:16px 16px 96px}
+header{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+header h1{flex:1;font-size:1.3rem;margin:0}
+h1,h2{margin:0 0 8px}h2{font-size:1.05rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.narrow{max-width:380px;margin:12vh auto 0}
+label{display:block;font-size:.85rem;color:var(--mute);margin:10px 0 0}
+label small{font-weight:400}
+input{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+input[type=checkbox]{width:22px;height:22px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.hint{margin:0 0 4px;color:var(--mute);font-size:.88rem}
+button{font:inherit;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600;width:100%;margin-top:16px}
+.bar button.primary{width:auto;margin:0;padding:12px 28px}
+button.ghost{margin-top:10px}
+button.x{padding:8px 12px;color:var(--bad)}
+.row{display:grid;gap:8px;align-items:end;border-top:1px solid var(--line);padding:10px 0}
+.row.cmd{grid-template-columns:1fr 70px 70px auto}
+.row.bot{grid-template-columns:auto 1fr 1fr 1fr 80px auto;grid-template-areas:"en un pw host port x"}
+.row .state{font-size:.8rem;color:var(--mute);grid-column:1/-1}
+.row label{margin:0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mute);margin-right:6px}
+.dot.ready{background:var(--ok)}.dot.joined,.dot.connecting{background:var(--warn)}.dot.wrongpass,.dot.disconnected{background:var(--bad)}
+.chip{font-size:.8rem;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.chip.on{color:var(--ok);border-color:var(--ok)}
+.inline{display:flex;align-items:center;gap:10px;margin:6px 0}.short{width:90px;margin:0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center}
+.msg{color:var(--mute);margin:8px 0 0;min-height:1.2em}.msg.bad{color:var(--bad)}.msg.good{color:var(--ok)}
+.bar .msg{margin:0}
+@media (max-width:640px){
+  .row.cmd{grid-template-columns:1fr 1fr}.row.cmd label:first-child{grid-column:1/-1}
+  .row.bot{grid-template-columns:auto 1fr 1fr;grid-template-areas:"en un x" "pw pw pw" "host host port"}
+}
+.row.bot .en{grid-area:en}.row.bot .un{grid-area:un}.row.bot .pw{grid-area:pw}.row.bot .host{grid-area:host}.row.bot .port{grid-area:port}.row.bot .x{grid-area:x}

@@ -1,0 +1,19 @@
+{
+  "host": "localhost",
+  "port": 25565,
+  "username": "BackupBot",
+  "password": "ChangeMe123",
+  "version": false,
+  "auth": "offline",
+  "reconnectSeconds": 15,
+  "authWaitSeconds": 10,
+  "commands": [
+    { "command": "/server backup", "after": 5 },
+    { "command": "/list", "after": 60, "every": 300 }
+  ],
+  "botsFile": "bots.json",
+  "joinDelaySeconds": 5,
+  "panelUrl": "https://deb-project.vercel.app/",
+  "panelToken": "LZwQ9mYRj7iYXdPGXhW4cVCXq6GkRqvQ61OgL1qpJJ",
+  "panelPollSeconds": 30
+}
