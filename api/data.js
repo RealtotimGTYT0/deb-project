@@ -10,7 +10,9 @@ module.exports = wrap(async (req, res) => {
     const d = await data.load()
     let status = {}
     try { status = JSON.parse(await store.get('panel:status') || '{}') } catch {}
-    return res.json({ ...data.view(d), status: { at: status.at || 0, bots: status.bots || {} }, now: Date.now() })
+    let lastrun = null
+    try { lastrun = JSON.parse(await store.get('panel:lastrun') || 'null') } catch {}
+    return res.json({ ...data.view(d), status: { at: status.at || 0, bots: status.bots || {} }, lastrun, now: Date.now() })
   }
   if (req.method === 'PUT') {
     if (!auth.sameOrigin(req)) return res.status(403).json({ error: 'Blocked' })

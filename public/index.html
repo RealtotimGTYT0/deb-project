@@ -53,6 +53,16 @@
     <button id="addBot" class="ghost">+ Bot</button>
   </section>
 
+  <section class="card">
+    <h2>Run from Vercel</h2>
+    <p class="hint">Vercel can't stay connected. A cloud run joins, logs in, runs the commands, then leaves after the time below.</p>
+    <label class="inline"><input type="checkbox" id="cloudOn"> Allow scheduled / external runs</label>
+    <label class="inline">Run length (s, 10-55)<input id="cloudSec" inputmode="numeric" class="short"></label>
+    <button id="runNow" class="ghost" type="button">Run now in the cloud</button>
+    <p id="runMsg" class="msg" role="status"></p>
+    <pre id="runOut"></pre>
+  </section>
+
   <div class="bar">
     <button id="save" class="primary">Save</button>
     <span id="saveMsg" class="msg" role="status"></span>

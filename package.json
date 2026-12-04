@@ -2,7 +2,16 @@
   "name": "mc-panel",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": "22.x" },
-  "scripts": { "dev": "node dev.js", "setup": "node setup.js" },
-  "dependencies": { "qrcode": "1.5.4" }
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "node dev.js",
+    "setup": "node setup.js",
+    "postinstall": "node prune.js"
+  },
+  "dependencies": {
+    "mineflayer": "4.39.0",
+    "qrcode": "1.5.4"
+  }
 }

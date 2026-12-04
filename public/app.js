@@ -52,10 +52,19 @@ function fill (d) {
   $('host').value = s.host; $('port').value = s.port; $('version').value = s.version
   $('reconnect').value = s.reconnectSeconds; $('joinDelay').value = s.joinDelaySeconds
   $('amount').value = d.amount || 0
+  $('cloudOn').checked = !!s.cloudEnabled; $('cloudSec').value = s.cloudSeconds || 45
+  if (d.lastrun) showRun(d.lastrun)
   state.commands = s.commands.map(c => ({ ...c }))
   state.bots = d.bots.map(b => ({ ...b }))
   renderCmds(); renderBots()
   showStatus(d)
+}
+
+function showRun (r) {
+  const when = new Date(r.at).toLocaleString()
+  $('runMsg').textContent = `Last cloud run: ${when} (${r.seconds}s, ${r.by})`
+  $('runMsg').className = 'msg'
+  $('runOut').textContent = r.bots.map(b => `${b.username}: ${b.state}${b.error ? ' · ' + b.error : ''}${b.ran.length ? '\n   ran: ' + b.ran.join(', ') : ''}${b.log.length ? '\n   last msg: ' + b.log[b.log.length - 1] : ''}`).join('\n') || 'no bots ran'
 }
 
 // Updates only the worker chip and the status lines, never the form fields
@@ -90,13 +99,18 @@ $('save').onclick = async () => {
   msg('saveMsg', 'Saving…')
   try {
     const r = await api('PUT', '/api/data', {
-      settings: { host: $('host').value, port: $('port').value, version: $('version').value, reconnectSeconds: $('reconnect').value, joinDelaySeconds: $('joinDelay').value, authWaitSeconds: 10, commands: state.commands },
+      settings: { host: $('host').value, port: $('port').value, version: $('version').value, reconnectSeconds: $('reconnect').value, joinDelaySeconds: $('joinDelay').value, authWaitSeconds: 10, cloudEnabled: $('cloudOn').checked, cloudSeconds: $('cloudSec').value, commands: state.commands },
       amount: $('amount').value,
       bots: state.bots
     })
     fill(r); msg('saveMsg', 'Saved. The worker picks it up within ~30 s.', 'good')
     showStatus(await api('GET', '/api/data'))
   } catch (e) { if (e.status === 401) show('login'); else msg('saveMsg', e.message, 'bad') }
+}
+$('runNow').onclick = async () => {
+  $('runNow').disabled = true; msg('runMsg', 'Running… this takes up to a minute. Save first if you changed anything.'); $('runOut').textContent = ''
+  try { showRun(await api('POST', '/api/run', {})) } catch (e) { if (e.status === 401) show('login'); else msg('runMsg', e.message, 'bad') }
+  $('runNow').disabled = false
 }
 setInterval(async () => {
   if ($('panel').hidden || document.visibilityState !== 'visible') return

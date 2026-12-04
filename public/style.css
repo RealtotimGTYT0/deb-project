@@ -38,3 +38,4 @@ button.x{padding:8px 12px;color:var(--bad)}
   .row.bot{grid-template-columns:auto 1fr 1fr;grid-template-areas:"en un x" "pw pw pw" "host host port"}
 }
 .row.bot .en{grid-area:en}.row.bot .un{grid-area:un}.row.bot .pw{grid-area:pw}.row.bot .host{grid-area:host}.row.bot .port{grid-area:port}.row.bot .x{grid-area:x}
+pre{white-space:pre-wrap;word-break:break-word;font:.82rem/1.4 ui-monospace,monospace;color:var(--mute);margin:6px 0 0}
