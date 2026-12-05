@@ -14,6 +14,6 @@
   "botsFile": "bots.json",
   "joinDelaySeconds": 5,
   "panelUrl": "https://deb-project.vercel.app/",
-  "panelToken": "LZwQ9mYRj7iYXdPGXhW4cVCXq6GkRqvQ61OgL1qpJJ",
+  "panelToken": "OoBgYBjNB1rvY235jOxyfCkJnwE3RL1l-tdnux4ezqQ",
   "panelPollSeconds": 30
 }
